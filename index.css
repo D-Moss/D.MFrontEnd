@@ -1,0 +1,281 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: #f9f9f9;
+	color: #333;
+}
+
+/*FONTS*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*HERO SECTION & NAVIGATION BAR*/
+.hero-wrapper {
+	position: relative;
+	overflow: hidden;
+}
+
+.hero-wrapper::before {
+	background-image: url(images/baby-silk.jpg);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-blend-mode: soft-light;
+	background-color: rgba(248, 228, 232, 0.6);
+	width: 100%;
+	height: 100%;
+	transform: scaleX(-1);
+	position: absolute;
+	top: 0;
+	left: 0;
+	content: "";
+	z-index: -1;
+}
+
+.hero {
+	text-align: center;
+	height: 50vh;
+}
+
+.hero-content h1 {
+	margin-bottom: 0.5rem;
+	padding-top: 5.5rem;
+	color: grey;
+	font-size: 52px;
+	font-family: "Montserrat", sans-serif;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	line-height: 1.2;
+}
+
+.hero-content p {
+	color: #333;
+	font-size: 19px;
+}
+
+.navbar {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+}
+
+.navbar ul {
+	margin: 0;
+	padding: 1rem;
+	display: flex;
+	justify-content: center;
+	list-style: none;
+}
+
+.navbar a {
+	margin: 0 1rem;
+	color: grey;
+	text-decoration: none;
+	font-weight: bold;
+	font-size: 1.25rem;
+	border-bottom: 1px dashed transparent;
+	transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar a:hover {
+	color: #333;
+	border-color: #333;
+}
+
+/*LEFT SIDE*/
+.about {
+	padding: 2rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2rem;
+}
+
+.about-left {
+	flex: 1.25;
+	min-width: 300px;
+}
+
+.profile-container {
+	margin-bottom: 1.5rem;
+	text-align: center;
+}
+
+.profile-pic {
+	border-radius: 8px;
+	width: 220px;
+	height: auto;
+	/*max-width: 250px;*/
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.about-header {
+	margin-top: 1rem;
+	color: #7a7a7a;
+	font-size: 1.8rem;
+}
+
+.about-left p {
+	font-size: 17px;
+	line-height: 1.2;
+}
+
+.skills h3 {
+	color: #4a4a4a;
+	text-align: center;
+	font-size: 22px;
+	letter-spacing: 1.25px;
+}
+
+/*timeline*/
+.timeline {     /*actual time*/
+	margin: 0 auto;
+	position: relative;
+	max-width: 1200px;
+}
+
+.timeline::after {
+	margin-left: -3px;
+	background-color: #4a4a4a;
+	border-radius: 8px;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 6px;
+	content: '';
+}
+
+.timeline-container {   /*container around content*/
+	padding: 10px 40px;
+	background-color: inherit;
+	position: relative;
+	width: 50%;
+}
+
+.timeline-container::after {   /*circles on timeline*/
+	background-color: #fce4ec;
+	border: 4px solid #4a4a4a;
+	border-radius: 50%;
+	position: absolute;
+	width: 25px;
+	height: 25px;
+	right: -17px;
+	top: 15px;
+	content: '';
+	z-index: 1;
+}
+
+.left {
+	position: relative;
+	left: 0;
+}
+
+.right {
+	position: relative;
+	left: 50%;
+}
+
+.left::before {   /*triangle on left*/
+	border-color: transparent transparent transparent #fce4ec;
+	border-width: 12px 0 12px 12px;
+	border-style: solid;
+	position: absolute;
+	height: 0;
+	width: 0;
+	top: 22px;
+	right: 30px;
+	content: " ";
+	z-index: 1;   /*sits above the outline*/
+}
+
+.right::before {
+	border-color: transparent #fce4ec transparent transparent;
+	border-width: 12px 12px 12px 0;
+	border-style: solid;
+	position: absolute;
+	height: 0;
+	width: 0;
+	top: 22px;
+	left: 30px;
+	content: " ";
+	z-index: 1;
+}
+
+.right::after {
+	left: -16px;
+}
+
+.timeline-content {
+	padding: 10px 15px;
+	background-color: #fce4ec;
+	border-radius: 6px;
+	position: relative;
+}
+
+@media screen and (max-width: 600px) {
+	.timeline::after {
+		left: 31px;
+	}
+	.timeline-container {
+		padding-left: 70px;
+		padding-right: 25px;
+		width: 100%;
+	}
+	.timeline-container::before {
+		border: medium solid red;
+		border-width: 10px 10px 10px 0;
+		border-color: transparent red transparent transparent;
+		left: 60px;
+	}
+	.left::after,
+	.right::after {
+		left: 15px;
+	}
+	.right {
+		left: 0%;
+	}
+}
+
+/*RIGHT SIDE*/
+.about-right {
+	flex: 2;
+	min-width: 300px;
+}
+
+.portfolio-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+	gap: 1.5rem;
+}
+
+.card {
+	padding: 1rem;
+	background-color: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card img {
+	border-radius: 4px;
+	width: 100%;
+}
+
+.certificates ul {
+	padding-left: 0;
+	list-style: none;
+}
+
+.contact {
+	padding: 2rem;
+	text-align: center;
+}
+
+.footer {
+	padding: 1rem;
+	background-color: #eee;
+	text-align: center;
+	font-size: 0.9rem;
+}
