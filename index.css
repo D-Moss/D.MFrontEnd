@@ -354,14 +354,18 @@ body {
 
 /*RESPONSIVE*/
 @media (max-width: 768px) {
+	.hero-wrapper {
+		padding-top: 2rem;
+		padding-bottom: 0.5rem;
+	}
 	.hero-content h1 {
-		padding-top: 3rem;
+		margin-top: 1rem;
 		font-size: 2rem;
-		flex-direction: column;
 	}
 	.hero-content p {
-		padding: 0 1rem;
-		font-size: 1rem;
+		margin: 0 3rem;
+		padding-top: 3.5rem;
+		font-size: 1.25rem;
 	}
 	.navbar ul {
 		flex-direction: column;
